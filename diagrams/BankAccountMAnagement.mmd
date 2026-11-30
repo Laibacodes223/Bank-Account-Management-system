@@ -1,0 +1,35 @@
+classDiagram
+
+class BankAccount {
+    -String holderName
+    -int accountId
+    -double balance
+    +BankAccount(String, int, double)
+    +deposit(double)
+    +withdraw(double)
+    +getBalance() double
+    +showDetails()
+}
+
+class Transaction {
+    -String transactionType
+    -double amount
+    +Transaction(String, double)
+    +displayTransaction()
+}
+
+class Bank {
+    -BankAccount account
+    +Bank(BankAccount)
+    +addMoney(double)
+    +takeMoney(double)
+    +printAccount()
+    +printBalance()
+}
+
+class BankApp {
+    +main(String[] args)
+}
+
+Bank --> BankAccount : manages
+BankApp --> Bank : uses
